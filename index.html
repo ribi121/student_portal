@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="logo-text">
+      EduPortal
+      <span>Student Dashboard</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Menu</span>
+    <a href="index.html" class="nav-link active">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+    <a href="assignments.html" class="nav-link">
+      <i class="fa-solid fa-list-check"></i> Assignments
+      <span class="nav-badge" id="nav-badge">0</span>
+    </a>
+    <a href="timetable.html" class="nav-link">
+      <i class="fa-solid fa-calendar-days"></i> Timetable
+    </a>
+    <a href="profile.html" class="nav-link">
+      <i class="fa-solid fa-user-circle"></i> Profile
+    </a>
+    <span class="nav-section-label">Quick Links</span>
+    <a href="assignments.html" class="nav-link">
+      <i class="fa-solid fa-circle-plus"></i> Add Assignment
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="profile.html" class="student-mini">
+      <div class="avatar-mini">MA</div>
+      <div class="student-mini-info">
+        <div class="student-mini-name">Muhammed Ruwaifi Ribi</div>
+        <div class="student-mini-role">BCA · Cyber Security · LH 32</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-3);font-size:.75rem"></i>
+    </a>
+  </div>
+</aside>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="topbar-title">Dashboard</h2>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-date"></span>
+      <a href="profile.html"><div class="topbar-avatar">MA</div></a>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <div class="page-header">
+      <h1>Welcome back, <em style="font-style:italic;color:var(--primary)">Ainaz!</em> 👋</h1>
+      <p>Yenepoya Institute · BCA Cyber Security, Cloud Computing &amp; Ethical Hacking · Class LH 32</p>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-trend"><i class="fa-solid fa-arrow-trend-up"></i> <span>All assignments</span></div>
+        <div class="stat-progress"><div class="stat-progress-bar" id="bar-total" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card done">
+        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-num" id="stat-completed">0</div>
+        <div class="stat-label">Completed</div>
+        <div class="stat-trend trend-up"><i class="fa-solid fa-check"></i> <span>Tasks finished</span></div>
+        <div class="stat-progress"><div class="stat-progress-bar" id="bar-completed" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-num" id="stat-pending">0</div>
+        <div class="stat-label">Pending</div>
+        <div class="stat-trend"><i class="fa-solid fa-hourglass-half"></i> <span>Still remaining</span></div>
+        <div class="stat-progress"><div class="stat-progress-bar" id="bar-pending" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <a href="assignments.html" class="qa-card">
+        <div class="qa-icon" style="background:var(--primary-lt);color:var(--primary)"><i class="fa-solid fa-plus"></i></div>
+        <span class="qa-label">Add Task</span>
+      </a>
+      <a href="timetable.html" class="qa-card">
+        <div class="qa-icon" style="background:#fdf2f8;color:#a21caf"><i class="fa-solid fa-calendar-week"></i></div>
+        <span class="qa-label">Timetable</span>
+      </a>
+      <a href="assignments.html" class="qa-card">
+        <div class="qa-icon" style="background:var(--success-lt);color:var(--success)"><i class="fa-solid fa-list-check"></i></div>
+        <span class="qa-label">View Tasks</span>
+      </a>
+      <a href="profile.html" class="qa-card">
+        <div class="qa-icon" style="background:#fff7ed;color:#c2410c"><i class="fa-solid fa-user-graduate"></i></div>
+        <span class="qa-label">My Profile</span>
+      </a>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);margin-right:.5rem"></i>Recent Assignments</h3>
+          <a href="assignments.html" style="font-size:.8rem;color:var(--primary);font-weight:600">View all →</a>
+        </div>
+        <div id="recent-assignments"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fa-solid fa-calendar-day" style="color:var(--primary);margin-right:.5rem"></i>Today's Classes</h3>
+          <a href="timetable.html" style="font-size:.8rem;color:var(--primary);font-weight:600">Full table →</a>
+        </div>
+        <div class="schedule-list">
+          <div class="sched-item">
+            <div class="sched-time">9:00</div>
+            <div class="sched-dot" style="background:#4338ca;margin-right:.5rem"></div>
+            <div class="sched-info">
+              <div class="sched-subject">🔐 Cyber Security</div>
+              <div class="sched-room">Room 301 · LH 32</div>
+            </div>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">11:30</div>
+            <div class="sched-dot" style="background:#0369a1;margin-right:.5rem"></div>
+            <div class="sched-info">
+              <div class="sched-subject">🗄️ Database Management</div>
+              <div class="sched-room">Room 205 · LH 32</div>
+            </div>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">1:30</div>
+            <div class="sched-dot" style="background:#c2410c;margin-right:.5rem"></div>
+            <div class="sched-info">
+              <div class="sched-subject">🕵️ Ethical Hacking</div>
+              <div class="sched-room">Cyber Lab · LH 32</div>
+            </div>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">2:30</div>
+            <div class="sched-dot" style="background:#7c3aed;margin-right:.5rem"></div>
+            <div class="sched-info">
+              <div class="sched-subject">☁️ Cloud Computing</div>
+              <div class="sched-room">Lab 2 · LH 32</div>
+            </div>
+          </div>
+          <div class="sched-item">
+            <div class="sched-time">3:30</div>
+            <div class="sched-dot" style="background:#0369a1;margin-right:.5rem"></div>
+            <div class="sched-info">
+              <div class="sched-subject">🖥️ Linux &amp; OS</div>
+              <div class="sched-room">Lab 3 · LH 32</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

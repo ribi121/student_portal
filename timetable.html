@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — Timetable</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="logo-text">
+      EduPortal
+      <span>Student Dashboard</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Menu</span>
+    <a href="index.html" class="nav-link">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+    <a href="assignments.html" class="nav-link">
+      <i class="fa-solid fa-list-check"></i> Assignments
+      <span class="nav-badge" id="nav-badge">0</span>
+    </a>
+    <a href="timetable.html" class="nav-link active">
+      <i class="fa-solid fa-calendar-days"></i> Timetable
+    </a>
+    <a href="profile.html" class="nav-link">
+      <i class="fa-solid fa-user-circle"></i> Profile
+    </a>
+    <span class="nav-section-label">Quick Links</span>
+    <a href="assignments.html" class="nav-link">
+      <i class="fa-solid fa-circle-plus"></i> Add Assignment
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="profile.html" class="student-mini">
+      <div class="avatar-mini">MA</div>
+      <div class="student-mini-info">
+        <div class="student-mini-name">Muhammed Ainaz</div>
+        <div class="student-mini-role">BCA · Cyber Security · LH 32</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-3);font-size:.75rem"></i>
+    </a>
+  </div>
+</aside>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="topbar-title">Timetable</h2>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-date"></span>
+      <a href="profile.html"><div class="topbar-avatar">MA</div></a>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <div class="page-header">
+      <h1>Weekly <em style="font-style:italic;color:var(--primary)">Timetable</em></h1>
+      <p>BCA — Cyber Security &amp; Cloud Computing · Yenepoya Institute · Class LH 32 · 2023–26</p>
+    </div>
+
+    <!-- Legend -->
+    <div class="card" style="margin-bottom:1.5rem;padding:1rem 1.5rem">
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+        <span style="font-size:.82rem;font-weight:600;color:var(--text-2);margin-right:.25rem">
+          <i class="fa-solid fa-circle-info" style="color:var(--primary)"></i> Subjects:
+        </span>
+        <span class="subject-cell subj-cs"      style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">🔐 Cyber Security</span>
+        <span class="subject-cell subj-art"     style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">☁️ Cloud Computing</span>
+        <span class="subject-cell subj-history" style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">🕵️ Ethical Hacking</span>
+        <span class="subject-cell subj-sci"     style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">🌐 Network Security</span>
+        <span class="subject-cell subj-math"    style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">🐍 Python Programming</span>
+        <span class="subject-cell subj-eng"     style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">🗄️ Database Mgmt.</span>
+        <span class="subject-cell subj-pe"      style="display:inline-block;padding:.2rem .7rem;font-size:.75rem">🖥️ Linux &amp; OS</span>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="timetable-wrapper">
+      <table class="timetable">
+        <thead>
+          <tr>
+            <th><i class="fa-solid fa-clock"></i> Time</th>
+            <th>🟦 Monday</th>
+            <th>🟩 Tuesday</th>
+            <th>🟨 Wednesday</th>
+            <th>🟧 Thursday</th>
+            <th>🟥 Friday</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td>9:00 – 10:00</td>
+            <td><span class="subject-cell subj-cs">🔐 Cyber Security<br><small>Room 301</small></span></td>
+            <td><span class="subject-cell subj-art">☁️ Cloud Computing<br><small>Lab 2</small></span></td>
+            <td><span class="subject-cell subj-math">🐍 Python Programming<br><small>Lab 1</small></span></td>
+            <td><span class="subject-cell subj-history">🕵️ Ethical Hacking<br><small>Cyber Lab</small></span></td>
+            <td><span class="subject-cell subj-sci">🌐 Network Security<br><small>Room 301</small></span></td>
+          </tr>
+
+          <tr>
+            <td>10:00 – 11:00</td>
+            <td><span class="subject-cell subj-sci">🌐 Network Security<br><small>Room 301</small></span></td>
+            <td><span class="subject-cell subj-cs">🔐 Cyber Security<br><small>Room 301</small></span></td>
+            <td><span class="subject-cell subj-art">☁️ Cloud Computing<br><small>Lab 2</small></span></td>
+            <td><span class="subject-cell subj-math">🐍 Python Programming<br><small>Lab 1</small></span></td>
+            <td><span class="subject-cell subj-pe">🖥️ Linux &amp; OS<br><small>Lab 3</small></span></td>
+          </tr>
+
+          <tr>
+            <td>11:00 – 11:30</td>
+            <td colspan="5" style="background:#fafafa;">
+              <span class="subject-cell subj-break" style="display:block">☕ Short Break</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>11:30 – 12:30</td>
+            <td><span class="subject-cell subj-eng">🗄️ Database Mgmt.<br><small>Room 205</small></span></td>
+            <td><span class="subject-cell subj-history">🕵️ Ethical Hacking<br><small>Cyber Lab</small></span></td>
+            <td><span class="subject-cell subj-sci">🌐 Network Security<br><small>Room 301</small></span></td>
+            <td><span class="subject-cell subj-art">☁️ Cloud Computing<br><small>Lab 2</small></span></td>
+            <td><span class="subject-cell subj-cs">🔐 Cyber Security<br><small>Room 301</small></span></td>
+          </tr>
+
+          <tr>
+            <td>12:30 – 1:30</td>
+            <td colspan="5" style="background:#fafafa;">
+              <span class="subject-cell subj-break" style="display:block">🍱 Lunch Break</span>
+            </td>
+          </tr>
+
+          <tr>
+            <td>1:30 – 2:30</td>
+            <td><span class="subject-cell subj-history">🕵️ Ethical Hacking<br><small>Cyber Lab</small></span></td>
+            <td><span class="subject-cell subj-pe">🖥️ Linux &amp; OS<br><small>Lab 3</small></span></td>
+            <td><span class="subject-cell subj-eng">🗄️ Database Mgmt.<br><small>Room 205</small></span></td>
+            <td><span class="subject-cell subj-sci">🌐 Network Security<br><small>Room 301</small></span></td>
+            <td><span class="subject-cell subj-math">🐍 Python Programming<br><small>Lab 1</small></span></td>
+          </tr>
+
+          <tr>
+            <td>2:30 – 3:30</td>
+            <td><span class="subject-cell subj-art">☁️ Cloud Computing<br><small>Lab 2</small></span></td>
+            <td><span class="subject-cell subj-eng">🗄️ Database Mgmt.<br><small>Room 205</small></span></td>
+            <td><span class="subject-cell subj-history">🕵️ Ethical Hacking<br><small>Cyber Lab</small></span></td>
+            <td><span class="subject-cell subj-pe">🖥️ Linux &amp; OS<br><small>Lab 3</small></span></td>
+            <td><span class="subject-cell subj-eng">🗄️ Database Mgmt.<br><small>Room 205</small></span></td>
+          </tr>
+
+          <tr>
+            <td>3:30 – 4:30</td>
+            <td><span class="subject-cell subj-pe">🖥️ Linux &amp; OS<br><small>Lab 3</small></span></td>
+            <td><span class="subject-cell subj-math">🐍 Python Programming<br><small>Lab 1</small></span></td>
+            <td><span class="subject-cell subj-free">— Free / Self Study —</span></td>
+            <td><span class="subject-cell subj-cs">🔐 Cyber Security<br><small>Room 301</small></span></td>
+            <td><span class="subject-cell subj-art">☁️ Cloud Computing<br><small>Lab 2</small></span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:var(--primary-lt);border:1px solid #c7d2fe;border-radius:var(--radius-sm);font-size:.85rem;color:var(--primary);display:flex;gap:.6rem;align-items:flex-start">
+      <i class="fa-solid fa-circle-info" style="margin-top:.15rem;flex-shrink:0"></i>
+      <span><strong>Note:</strong> Timetable for BCA — Cyber Security &amp; Cloud Computing · Class LH 32 · Reg: 23BCCE068 · Campus ID: 25771. Lab sessions require laptops with Kali Linux / AWS access. Cyber Lab sessions involve hands-on penetration testing tools.</span>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

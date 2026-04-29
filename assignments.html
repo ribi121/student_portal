@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — Assignments</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="logo-text">
+      EduPortal
+      <span>Student Dashboard</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Menu</span>
+    <a href="index.html" class="nav-link">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+    <a href="assignments.html" class="nav-link active">
+      <i class="fa-solid fa-list-check"></i> Assignments
+      <span class="nav-badge" id="nav-badge">0</span>
+    </a>
+    <a href="timetable.html" class="nav-link">
+      <i class="fa-solid fa-calendar-days"></i> Timetable
+    </a>
+    <a href="profile.html" class="nav-link">
+      <i class="fa-solid fa-user-circle"></i> Profile
+    </a>
+    <span class="nav-section-label">Quick Links</span>
+    <a href="assignments.html" class="nav-link">
+      <i class="fa-solid fa-circle-plus"></i> Add Assignment
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="profile.html" class="student-mini">
+      <div class="avatar-mini">MA</div>
+      <div class="student-mini-info">
+        <div class="student-mini-name">Muhammed Ruwaifi Ribi</div>
+        <div class="student-mini-role">BCA · Cyber Security · LH 32</div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-3);font-size:.75rem"></i>
+    </a>
+  </div>
+</aside>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+      <h2 class="topbar-title">Assignments</h2>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-date"></span>
+      <a href="profile.html"><div class="topbar-avatar">MA</div></a>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <div class="page-header">
+      <h1>My <em style="font-style:italic;color:var(--primary)">Assignments</em></h1>
+      <p>Track, add, and manage all your BCA assignments in one place.</p>
+    </div>
+
+    <!-- Mini stats row -->
+    <div class="stats-grid" style="margin-bottom:1.5rem">
+      <div class="stat-card total" style="padding:1rem 1.25rem">
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <div class="stat-icon" style="margin:0;width:36px;height:36px"><i class="fa-solid fa-layer-group"></i></div>
+          <div>
+            <div class="stat-num" id="stat-total" style="font-size:1.8rem">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card done" style="padding:1rem 1.25rem">
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <div class="stat-icon" style="margin:0;width:36px;height:36px"><i class="fa-solid fa-circle-check"></i></div>
+          <div>
+            <div class="stat-num" id="stat-completed" style="font-size:1.8rem">0</div>
+            <div class="stat-label">Done</div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card pending" style="padding:1rem 1.25rem">
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <div class="stat-icon" style="margin:0;width:36px;height:36px"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <div class="stat-num" id="stat-pending" style="font-size:1.8rem">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Form -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fa-solid fa-plus" style="color:var(--primary);margin-right:.5rem"></i>Add New Assignment</h3>
+      </div>
+      <form id="add-form" class="add-form">
+        <div class="input-wrap">
+          <i class="fa-solid fa-pencil"></i>
+          <input id="new-assignment" class="form-input" type="text"
+            placeholder="e.g. Cyber Security lab report — packet sniffing..."
+            autocomplete="off" maxlength="120">
+        </div>
+        <div class="select-wrap">
+          <select id="priority-select" class="form-select">
+            <option value="high">🔴 High Priority</option>
+            <option value="medium" selected>🟡 Medium Priority</option>
+            <option value="low">🟢 Low Priority</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i> Add Task
+        </button>
+      </form>
+    </div>
+
+    <!-- List -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fa-solid fa-list-check" style="color:var(--primary);margin-right:.5rem"></i>Task List</h3>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All (0)</button>
+        <button class="filter-tab" data-filter="active">Active (0)</button>
+        <button class="filter-tab" data-filter="completed">Completed (0)</button>
+      </div>
+      <div id="assignment-list" class="assignment-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
